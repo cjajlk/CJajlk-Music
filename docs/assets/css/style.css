@@ -262,6 +262,26 @@ body::before {
   color: #d9d9d9;
 }
 
+.hero-preview {
+  margin: 0 0 1rem;
+  scroll-margin-top: 6rem;
+}
+
+.hero-preview p {
+  margin: 0 0 .45rem;
+}
+
+.hero-preview audio {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 901px) {
+  .hero-preview audio { margin-inline: 0 auto; }
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

@@ -78,25 +78,23 @@ function initPurchaseToggle() {
 }
 
 function initIndex() {
+  const preview = document.getElementById('featuredPreview');
+  const previewError = document.getElementById('featuredPreviewError');
+  const resetPreview = () => {
+    preview.pause();
+    preview.currentTime = 0;
+  };
+  preview.addEventListener('timeupdate', () => {
+    if (preview.currentTime >= 45) resetPreview();
+  });
+  preview.addEventListener('ended', resetPreview);
+  preview.addEventListener('error', () => { previewError.hidden = false; });
+  preview.addEventListener('playing', () => { previewError.hidden = true; });
+
   fetchJson(SONGS_DATA_URL)
     .then(songs => {
       const featured = songs.find(song => song.slug === FEATURED_SLUG) || songs.find(song => song.featured);
       if (featured) {
-        const btn = document.getElementById('playFeatured');
-        let audioPreview;
-
-        btn.addEventListener('click', () => {
-          if (!audioPreview) {
-            audioPreview = document.createElement('audio');
-            audioPreview.controls = true;
-            audioPreview.preload = 'none';
-            audioPreview.className = 'audio-preview-player';
-            audioPreview.src = featured.audioPreview;
-            document.body.appendChild(audioPreview);
-          }
-          audioPreview.play().catch(() => {});
-        });
-
         const platformsContainer = document.getElementById('featuredPlatforms');
         platformsContainer.innerHTML = buildPlatformBadges(featured.platforms);
       }
@@ -147,9 +145,13 @@ function initContact() {
   fetchJson(SONGS_DATA_URL)
     .then(songs => {
       const selectTrack = document.getElementById('selectTrack');
-      selectTrack.innerHTML += songs
+      const purchasableTracks = songs.filter(song => song.status === 'available' && song.purchasable === true);
+      selectTrack.innerHTML += purchasableTracks
         .map(track => `<option value="${safeText(track.slug)}">${safeText(track.title)}</option>`)
         .join('');
+
+      const requestedSlug = new URLSearchParams(location.search).get('titre');
+      if (purchasableTracks.some(track => track.slug === requestedSlug)) selectTrack.value = requestedSlug;
 
       const emailRequest = document.getElementById('emailRequest');
       const reviewTrack = document.getElementById('reviewTrack');
@@ -163,7 +165,7 @@ function initContact() {
         .join('');
 
       function updateEmailButton() {
-        const currentTrack = songs.find(song => song.slug === selectTrack.value);
+        const currentTrack = purchasableTracks.find(song => song.slug === selectTrack.value);
         emailRequest.disabled = !currentTrack;
         emailRequest.classList.toggle('disabled', !currentTrack);
       }
@@ -172,7 +174,7 @@ function initContact() {
       updateEmailButton();
 
       emailRequest.addEventListener('click', () => {
-        const currentTrack = songs.find(song => song.slug === selectTrack.value);
+        const currentTrack = purchasableTracks.find(song => song.slug === selectTrack.value);
         if (!currentTrack) {
           return;
         }
@@ -225,7 +227,7 @@ function initNavigation() {
 function initPage() {
   initNavigation();
   initPurchaseToggle();
-  if (document.body.classList.contains('index-page') && document.getElementById('playFeatured')) {
+  if (document.body.classList.contains('index-page') && document.getElementById('featuredPreview')) {
     initIndex();
   }
   if (document.body.classList.contains('contact-page')) {

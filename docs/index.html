@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://cjajlk.github.io/CJajlk-Music/index.html">
   <link rel="canonical" href="https://cjajlk.github.io/CJajlk-Music/index.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=ecoute1">
 </head>
 <body class="index-page">
   <header class="site-header">
@@ -36,9 +36,15 @@
           <p class="hero-tag">SITE OFFICIEL</p>
           <h1>Deux voix. Deux vécus. Une même traversée.</h1>
           <p class="hero-text">Un univers musical sombre et cinématographique, où chaque extrait révèle une émotion unique.</p>
+          <div class="hero-preview" id="ecouter">
+            <p id="featuredPreviewLabel">Écouter l’extrait · <strong>Ne pars pas</strong></p>
+            <audio id="featuredPreview" aria-labelledby="featuredPreviewLabel" controls preload="none" controlslist="nodownload" src="assets/audio/previews/ne-pars-pas-preview.mp3">
+              Votre navigateur ne prend pas en charge le lecteur audio.
+            </audio>
+            <p id="featuredPreviewError" role="status" hidden>L’extrait ne se charge pas. Réessayez ou ouvrez la fiche du titre.</p>
+          </div>
           <div class="hero-actions">
-            <a href="catalogue.html" class="btn btn-primary">Découvrir les titres</a>
-            <a href="https://music.youtube.com/channel/UCjDoUxAyMECr9zL78Tj6EcQ" class="btn btn-secondary" target="_blank" rel="noreferrer">Écouter sur YouTube Music</a>
+            <a href="catalogue.html" class="btn btn-secondary">Découvrir les titres</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -61,9 +67,9 @@
           <p class="track-artist">CJajlk Music</p>
           <p class="track-description">Un cri du cœur disponible sur Ko-fi, une émotion profonde et une voix saisissante.</p>
           <div class="featured-actions">
-            <button class="btn btn-primary" id="playFeatured">Écouter l’extrait</button>
-            <a href="https://ko-fi.com/cjajlk" class="btn btn-secondary" target="_blank" rel="noreferrer">Ko-fi</a>
-            <a href="catalogue.html#ne-pars-pas" class="btn btn-tertiary">Découvrir le titre</a>
+            <a class="btn btn-primary" href="#ecouter">Écouter l’extrait</a>
+            <a href="https://ko-fi.com/cjajlk" class="btn btn-secondary" target="_blank" rel="noreferrer">Soutenir sur Ko-fi</a>
+            <a href="titres/ne-pars-pas/" class="btn btn-tertiary">Découvrir le titre</a>
           </div>
           <div class="platforms" id="featuredPlatforms"></div>
         </div>
@@ -86,6 +92,7 @@
         </div>
         <div class="purchase-delivery">
           <p>📩 Après validation de votre commande, vous recevrez votre titre en MP3 haute qualité (320 kb/s) directement par e-mail.</p>
+          <a class="btn btn-secondary" href="contact.html?titre=ne-pars-pas#achat">Demander l’achat de « Ne pars pas »</a>
         </div>
         <button class="purchase-toggle" id="purchaseToggle" aria-expanded="false" aria-controls="purchaseExplanation">
           Pourquoi acheter directement ?
@@ -154,7 +161,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=ecoute1"></script>
   <script src="assets/js/reviews.js"></script>
 </body>
 </html>
