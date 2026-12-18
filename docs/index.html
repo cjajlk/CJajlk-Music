@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="hzZgLN5BhfoEAqusSVw4x-dTGGfn_30oBk7pF31HcGQ">
   <title>CJajlk Music — Accueil</title>
-  <meta name="description" content="CJajlk Music, univers musical sombre et cinématographique. Découvrez des extraits, les prochaines sorties et l'histoire de CJajlk et CJajlk's Wife.">
+  <meta name="description" content="CJajlk Music, univers musical sombre et cinématographique. Découvrez des extraits, les sorties officielles et l'histoire de CJajlk et CJajlk's Wife.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CJajlk Music — Accueil">
-  <meta property="og:description" content="CJajlk Music, univers musical sombre et cinématographique. Découvrez des extraits, les prochaines sorties et l'histoire de CJajlk et CJajlk's Wife.">
+  <meta property="og:description" content="CJajlk Music, univers musical sombre et cinématographique. Découvrez des extraits, les sorties officielles et l'histoire de CJajlk et CJajlk's Wife.">
   <meta property="og:image" content="https://cjajlk.github.io/CJajlk-Music/assets/images/covers/ne-pars-pas.jpg">
   <meta property="og:url" content="https://cjajlk.github.io/CJajlk-Music/index.html">
   <link rel="canonical" href="https://cjajlk.github.io/CJajlk-Music/index.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css?v=ecoute1">
+  <link rel="stylesheet" href="assets/css/style.css?v=refonte1">
 </head>
 <body class="index-page">
   <header class="site-header">
@@ -30,96 +30,31 @@
   </header> 
 
   <main>
-    <section class="hero">
-      <div class="hero-inner container">
-        <div class="hero-copy">
-          <p class="hero-tag">SITE OFFICIEL</p>
-          <h1>Deux voix. Deux vécus. Une même traversée.</h1>
-          <p class="hero-text">Un univers musical sombre et cinématographique, où chaque extrait révèle une émotion unique.</p>
-          <div class="hero-preview" id="ecouter">
-            <p id="featuredPreviewLabel">Écouter l’extrait · <strong>Ne pars pas</strong></p>
-            <audio id="featuredPreview" aria-labelledby="featuredPreviewLabel" controls preload="none" controlslist="nodownload" src="assets/audio/previews/ne-pars-pas-preview.mp3">
-              Votre navigateur ne prend pas en charge le lecteur audio.
-            </audio>
-            <p id="featuredPreviewError" role="status" hidden>L’extrait ne se charge pas. Réessayez ou ouvrez la fiche du titre.</p>
-          </div>
+    <section class="artist-hero">
+      <div class="container artist-hero-grid">
+        <div class="artist-copy">
+          <p class="section-pretitle">CJAJLK MUSIC</p>
+          <h1>Deux voix.<br>Deux vécus.<br><em>Une même traversée.</em></h1>
+          <p>Un univers musical sombre et cinématographique, entre ombre et lumière.</p>
           <div class="hero-actions">
-            <a href="catalogue.html" class="btn btn-secondary">Découvrir les titres</a>
+            <a href="catalogue.html" class="btn btn-primary">Explorer la discographie</a>
+            <a href="https://music.youtube.com/channel/UCjDoUxAyMECr9zL78Tj6EcQ" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">YouTube Music ↗</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="assets/images/hero/fond.png" alt="Visuel artistique CJajlk Music avec mascottes" width="960" height="560" loading="eager" decoding="async">
-        </div>
+        <div class="artist-image"><img src="assets/images/hero/fond.png" alt="Univers artistique CJajlk Music" fetchpriority="high" decoding="async"></div>
       </div>
     </section>
-
-    <section class="featured-track container">
-      <div class="section-header">
-        <p class="section-pretitle">Titre mis en avant</p>
-        <h2>Ne pars pas</h2>
-      </div>
-      <div class="featured-grid featured-music-card">
-        <div class="cover-card cover-large">
-          <img src="assets/images/covers/ne-pars-pas.jpg" alt="Pochette de Ne pars pas">
-        </div>
-        <div class="featured-content">
-          <span class="status-badge available">Disponible</span>
-          <p class="track-artist">CJajlk Music</p>
-          <p class="track-description">Un cri du cœur disponible sur Ko-fi, une émotion profonde et une voix saisissante.</p>
-          <div class="featured-actions">
-            <a class="btn btn-primary" href="#ecouter">Écouter l’extrait</a>
-            <a href="https://ko-fi.com/cjajlk" class="btn btn-secondary" target="_blank" rel="noreferrer">Soutenir sur Ko-fi</a>
-            <a href="titres/ne-pars-pas/" class="btn btn-tertiary">Découvrir le titre</a>
-          </div>
-          <div class="platforms" id="featuredPlatforms"></div>
-        </div>
-      </div>
+    <section class="home-section container" id="featuredSection" hidden>
+      <div class="release-heading"><h2>À la une</h2><a href="catalogue.html">Tous les titres ↗</a></div>
+      <div class="spotlight" id="featuredSpotlight"></div>
     </section>
-
-    <section class="purchase-info container">
-      <div class="purchase-card">
-        <div class="purchase-header">
-          <h3>Téléchargement numérique</h3>
-        </div>
-        <ul class="purchase-features">
-          <li><span class="checkmark">✔</span> MP3 haute qualité (320 kb/s)</li>
-          <li><span class="checkmark">✔</span> Téléchargement personnel</li>
-          <li><span class="checkmark">✔</span> Achat direct auprès de l'artiste</li>
-        </ul>
-        <div class="purchase-price">
-          <p class="price-label">Prix :</p>
-          <p class="price-amount">4,99 € TTC</p>
-        </div>
-        <div class="purchase-delivery">
-          <p>📩 Après validation de votre commande, vous recevrez votre titre en MP3 haute qualité (320 kb/s) directement par e-mail.</p>
-          <a class="btn btn-secondary" href="contact.html?titre=ne-pars-pas#achat">Demander l’achat de « Ne pars pas »</a>
-        </div>
-        <button class="purchase-toggle" id="purchaseToggle" aria-expanded="false" aria-controls="purchaseExplanation">
-          Pourquoi acheter directement ?
-        </button>
-        <div class="purchase-explanation hidden" id="purchaseExplanation">
-          <p>En achetant directement sur CJajlk Music, vous soutenez davantage mon travail de création. <strong>Une plus grande partie de votre achat est directement réinvestie dans la création de nouvelles chansons, de clips, dans le développement du site et dans mes futurs projets artistiques.</strong></p>
-        </div>
-        <div class="purchase-security">
-          <p>🔒 Achat unique • Aucun abonnement</p>
-        </div>
-        <div class="purchase-description">
-          <p><strong>Merci pour votre soutien.</strong></p>
-        </div>
-      </div>
+    <section class="home-section container">
+      <div class="release-heading"><h2>Dernières sorties</h2><a href="catalogue.html">Voir le catalogue ↗</a></div>
+      <ul class="stream-list" id="latestReleases"></ul>
     </section>
-
-    <section class="coming-soon container">
-      <div class="section-header">
-        <p class="section-pretitle">Prochaines sorties</p>
-        <h2>À venir</h2>
-      </div>
-      <div class="upcoming-grid coming-soon-grid card-grid" id="comingSoonList"></div>
-      <div class="upcoming-footer">
-        <a href="catalogue.html" class="btn btn-primary">Voir tous les titres</a>
-      </div>
+    <section class="home-section container">
+      <div class="support-panel"><div><h2>Soutenir la création</h2><p>Découvrez les titres disponibles à l’achat ou encouragez le projet sur Ko-fi.</p></div><div class="hero-actions"><a href="contact.html#achat" class="btn btn-primary">Acheter un titre</a><a href="https://ko-fi.com/cjajlk" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Soutenir sur Ko-fi</a></div></div>
     </section>
-
     <section class="about-preview container">
       <div class="section-header">
         <p class="section-pretitle">À propos</p>
@@ -161,7 +96,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=ecoute1"></script>
+  <script src="assets/js/releases.js?v=refonte1"></script>
+  <script src="assets/js/main.js?v=refonte1"></script>
   <script src="assets/js/reviews.js"></script>
 </body>
 </html>
+

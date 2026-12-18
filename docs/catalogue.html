@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CJajlk Music — Catalogue</title>
-  <meta name="description" content="Catalogue musical de CJajlk Music. Recherchez et filtrez les titres disponibles, à venir et achetables.">
+  <meta name="description" content="Catalogue musical de CJajlk Music. Découvrez les sorties officielles, écoutez les extraits et retrouvez les titres disponibles à l’achat.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CJajlk Music — Catalogue">
-  <meta property="og:description" content="Catalogue musical de CJajlk Music. Recherchez et filtrez les titres disponibles, à venir et achetables.">
+  <meta property="og:description" content="Catalogue musical de CJajlk Music. Découvrez les sorties officielles, écoutez les extraits et retrouvez les titres disponibles à l’achat.">
   <meta property="og:image" content="https://cjajlk.github.io/CJajlk-Music/assets/images/covers/ne-pars-pas.jpg">
   <meta property="og:url" content="https://cjajlk.github.io/CJajlk-Music/catalogue.html">
   <link rel="canonical" href="https://cjajlk.github.io/CJajlk-Music/catalogue.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=refonte1">
 </head>
 <body class="catalogue-page">
   <header class="site-header">
@@ -28,57 +28,44 @@
     </div>
   </header>
 
-  <main class="catalogue-page container">
-    <section class="catalogue-intro">
-      <div class="section-header">
-        <p class="section-pretitle">Catalogue</p>
-        <h1>Explorez les titres</h1>
+  <main class="container music-catalogue">
+    <section class="catalogue-masthead">
+      <div>
+        <p class="section-pretitle">Discographie</p>
+        <h1>Chaque titre,<br>une histoire.</h1>
+        <p>Les sorties officielles de CJajlk Music. Retrouvez les extraits du site et les titres sur YouTube Music.</p>
       </div>
-      <p class="catalogue-text">Recherchez par titre, artiste, projet, album ou thème. Filtrez seulement les titres disponibles, à venir ou achetables.</p>
+      <a class="btn btn-secondary" href="https://music.youtube.com/channel/UCjDoUxAyMECr9zL78Tj6EcQ" target="_blank" rel="noopener noreferrer">Toute la discographie ↗</a>
     </section>
-
-    <section class="catalogue-filters">
-      <div class="filter-row">
-        <input type="search" id="searchInput" placeholder="Rechercher un titre, un artiste, un thème..." aria-label="Recherche">
-        <button id="resetFilters" class="btn btn-secondary">Réinitialiser</button>
+    <section class="catalogue-toolbar" aria-label="Recherche et filtres">
+      <div class="search-sort">
+        <input type="search" id="searchInput" placeholder="Rechercher un titre…" aria-label="Rechercher un titre">
+        <select id="sortOrder" aria-label="Trier les titres"><option value="release">Dernières sorties</option><option value="title">Ordre alphabétique</option></select>
       </div>
-      <div class="filter-grid">
-        <div class="filter-group">
-          <label for="filterArtist">Artiste</label>
-          <select id="filterArtist" aria-label="Filtrer par artiste"></select>
-        </div>
-        <div class="filter-group">
-          <label for="filterStatus">Statut</label>
-          <select id="filterStatus" aria-label="Filtrer par statut"></select>
-        </div>
-        <div class="filter-group">
-          <label for="filterTheme">Thème</label>
-          <select id="filterTheme" aria-label="Filtrer par thème"></select>
-        </div>
-        <div class="filter-group">
-          <label for="filterYear">Année</label>
-          <select id="filterYear" aria-label="Filtrer par année"></select>
-        </div>
-        <div class="filter-group">
-          <label for="filterPurchasable">Achetables</label>
-          <select id="filterPurchasable" aria-label="Filtrer par achetable"></select>
-        </div>
-        <div class="filter-group">
-          <label for="sortOrder">Trier</label>
-          <select id="sortOrder" aria-label="Trier les résultats"></select>
-        </div>
-      </div>
-      <div class="catalogue-meta">
-        <span id="resultCount" aria-live="polite">0 titres trouvés</span>
+      <div class="filter-line">
+        <div class="filter-pills" role="group" aria-label="Type de titre">
+          <button type="button" data-filter="all" aria-pressed="true">Tous les titres</button>
+          <button type="button" data-filter="preview" aria-pressed="false">Avec extrait</button>
+          <button type="button" data-filter="buy" aria-pressed="false">À l’achat</button>
+        </div><span id="resultCount" aria-live="polite">Chargement…</span>
       </div>
     </section>
-
-    <section class="catalogue-list" id="catalogueCards"></section>
-    <div class="show-more-container">
-      <button id="showMore" class="btn btn-primary">Afficher plus</button>
-    </div>
-    <div id="noResults" class="no-results hidden">Aucun titre trouvé. Essayez une autre recherche ou filtre.</div>
+    <section class="release-section" id="coverSection" hidden>
+      <div class="release-heading"><h2>Les titres à découvrir</h2></div>
+      <div class="release-grid" id="catalogueCards"></div>
+    </section>
+    <section class="release-section" id="streamSection" hidden>
+      <div class="release-heading"><h2>Également sur YouTube Music</h2></div>
+      <ul class="stream-list" id="streamList"></ul>
+    </section>
+    <p id="noResults" hidden>Aucun titre trouvé. Essayez une autre recherche.</p>
+    <noscript>Activez JavaScript pour consulter le catalogue.</noscript>
   </main>
+  <aside id="miniPlayer" class="mini-player" aria-label="Lecteur d’extrait" hidden>
+    <div><small>Extrait en cours</small><strong id="playingTitle"></strong><small id="playerTime" aria-live="off"></small></div>
+    <button type="button" class="btn btn-primary" id="playerToggle">Pause</button>
+    <button type="button" class="btn btn-secondary" id="closePlayer" aria-label="Fermer le lecteur">Fermer</button>
+  </aside>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -94,6 +81,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/releases.js?v=refonte1"></script>
+  <script src="assets/js/catalogue.js?v=refonte1"></script>
 </body>
 </html>
+

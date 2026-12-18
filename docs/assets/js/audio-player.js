@@ -88,3 +88,12 @@ function initAudioPlayers() {
 }
 
 document.addEventListener('DOMContentLoaded', initAudioPlayers);
+
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('audio[data-preview-duration]').forEach(audio=>{
+    const limit=Number(audio.dataset.previewDuration)||45;
+    audio.addEventListener('timeupdate',()=>{if(audio.currentTime>=limit){audio.pause();audio.currentTime=0;}});
+    audio.addEventListener('ended',()=>{audio.currentTime=0;});
+  });
+});

@@ -49,7 +49,8 @@
     ],
     "seoTitle": "Petit à petit — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Petit à petit', une composition intime de CJajlk Music. Disponible sur Ko-fi.",
-    "ogImage": "assets/images/covers/petit-a-petit.jpg"
+    "ogImage": "assets/images/covers/petit-a-petit.jpg",
+    "publicRelease": null
   },
   {
     "id": "dans-ma-tete-ca-brule",
@@ -73,7 +74,7 @@
     "descriptionLong": "Un voyage sonore où l'émotion brûlante se mêle à la fragilité. Ce titre bientôt disponible explore une intensité intérieure profonde.",
     "releaseDate": null,
     "releaseYear": null,
-    "status": "coming-soon",
+    "status": "available",
     "featured": false,
     "purchasable": false,
     "price": null,
@@ -87,7 +88,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_QXAyrynhGo5",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -100,7 +101,11 @@
     ],
     "seoTitle": "Dans ma tête ça brûle — CJajlk Music",
     "seoDescription": "Découvrez l'extrait puissant de 'Dans ma tête ça brûle' par CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/dans-ma-tete-ca-brule.png"
+    "ogImage": "assets/images/covers/dans-ma-tete-ca-brule.png",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_QXAyrynhGo5",
+      "order": 11
+    }
   },
   {
     "id": "le-silence-dans-ma-tete",
@@ -132,7 +137,7 @@
     "previewDuration": null,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_NInyJiwB2aI",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -141,7 +146,11 @@
     "kofiUrl": "https://ko-fi.com/cjajlk",
     "seoTitle": "Le silence dans ma tête — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Le silence dans ma tête' par CJajlk Music. Disponible sur Ko-fi.",
-    "ogImage": "assets/images/covers/le-silence-dans-ma-tete.jpg"
+    "ogImage": "assets/images/covers/le-silence-dans-ma-tete.jpg",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_NInyJiwB2aI",
+      "order": 19
+    }
   },
   {
     "id": "ne-pars-pas",
@@ -180,7 +189,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_isue1H3BIBQ",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -193,7 +202,11 @@
     ],
     "seoTitle": "Ne pars pas — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Ne pars pas' par CJajlk Music. Disponible sur Ko-fi pour soutien et achat.",
-    "ogImage": "assets/images/covers/ne-pars-pas.jpg"
+    "ogImage": "assets/images/covers/ne-pars-pas.jpg",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_isue1H3BIBQ",
+      "order": 17
+    }
   },
   {
     "id": "notre-famille",
@@ -233,7 +246,8 @@
     "kofiUrl": null,
     "seoTitle": "Notre famille — CJajlk Music",
     "seoDescription": "Découvrez l'extrait 'Notre famille' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/notre-famille.jpg"
+    "ogImage": "assets/images/covers/notre-famille.jpg",
+    "publicRelease": null
   },
   {
     "id": "pour-te-liberer",
@@ -274,7 +288,8 @@
     "similarTracks": [],
     "seoTitle": "Pour te libérer — CJajlk Music",
     "seoDescription": "Découvrez l'extrait 'Pour te libérer' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/pour-te-liberer.png"
+    "ogImage": "assets/images/covers/pour-te-liberer.png",
+    "publicRelease": null
   },
   {
     "id": "plus-fort-que-tout",
@@ -315,7 +330,8 @@
     "similarTracks": [],
     "seoTitle": "Plus fort que tout — CJajlk Music",
     "seoDescription": "Découvrez l'extrait 'Plus fort que tout' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/plus-fort-que-tout.png"
+    "ogImage": "assets/images/covers/plus-fort-que-tout.png",
+    "publicRelease": null
   },
   {
     "id": "l-hotel",
@@ -356,7 +372,8 @@
     "similarTracks": [],
     "seoTitle": "L’hôtel — CJajlk Music",
     "seoDescription": "Découvrez l'extrait 'L’hôtel' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/l-hotel.png"
+    "ogImage": "assets/images/covers/l-hotel.png",
+    "publicRelease": null
   },
   {
     "id": "l-eternite",
@@ -397,7 +414,8 @@
     "similarTracks": [],
     "seoTitle": "L’éternité — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'L’éternité' de CJajlk Music. Disponible sur Ko-fi.",
-    "ogImage": "assets/images/covers/l-eternite.png"
+    "ogImage": "assets/images/covers/l-eternite.png",
+    "publicRelease": null
   },
   {
     "id": "le-parcours",
@@ -438,7 +456,8 @@
     "similarTracks": [],
     "seoTitle": "Le parcours — CJajlk Music",
     "seoDescription": "Découvrez l'extrait 'Le parcours' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/le-parcours.png"
+    "ogImage": "assets/images/covers/le-parcours.png",
+    "publicRelease": null
   },
   {
     "id": "predateurs",
@@ -476,7 +495,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_ixGMGjOiNwZ",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -486,7 +505,11 @@
     "similarTracks": [],
     "seoTitle": "Prédateurs — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'Prédateurs' par CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/predateurs.png"
+    "ogImage": "assets/images/covers/predateurs.png",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_ixGMGjOiNwZ",
+      "order": 16
+    }
   },
   {
     "id": "la-gentilesse",
@@ -534,7 +557,8 @@
     "similarTracks": [],
     "seoTitle": "La gentilesse — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'La gentilesse' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/la-gentilesse.jpg"
+    "ogImage": "assets/images/covers/la-gentilesse.jpg",
+    "publicRelease": null
   },
   {
     "id": "11-ans",
@@ -582,7 +606,8 @@
     "similarTracks": [],
     "seoTitle": "11 ans — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de '11 ans' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/11-ans.png"
+    "ogImage": "assets/images/covers/11-ans.png",
+    "publicRelease": null
   },
   {
     "id": "hors-critere",
@@ -630,7 +655,8 @@
     "similarTracks": [],
     "seoTitle": "Hors critère — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'Hors critère' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/hors-critere.png"
+    "ogImage": "assets/images/covers/hors-critere.png",
+    "publicRelease": null
   },
   {
     "id": "ma-confession",
@@ -678,7 +704,8 @@
     "similarTracks": [],
     "seoTitle": "Ma confession — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'Ma confession' de CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/ma-confession.png"
+    "ogImage": "assets/images/covers/ma-confession.png",
+    "publicRelease": null
   },
   {
     "id": "fin-mai",
@@ -730,7 +757,8 @@
     ],
     "seoTitle": "Fin mai — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Fin mai' de CJajlk Music. Disponible sur Ko-fi.",
-    "ogImage": "assets/images/covers/fin-mai.png"
+    "ogImage": "assets/images/covers/fin-mai.png",
+    "publicRelease": null
   },
   {
     "id": "la-route",
@@ -754,7 +782,7 @@
     "descriptionLong": "Un extrait qui accompagne une route incertaine, entre paysages intérieurs et pulsions de liberté.",
     "releaseDate": null,
     "releaseYear": null,
-    "status": "coming-soon",
+    "status": "available",
     "featured": false,
     "purchasable": false,
     "price": null,
@@ -768,7 +796,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_wbcR3Z9AUla",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -781,7 +809,11 @@
     ],
     "seoTitle": "La route — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'La route' par CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/la-route.png"
+    "ogImage": "assets/images/covers/la-route.png",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_wbcR3Z9AUla",
+      "order": 6
+    }
   },
   {
     "id": "sensualite",
@@ -833,7 +865,8 @@
     ],
     "seoTitle": "Sensualité — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Sensualité' de CJajlk Music. Disponible sur Ko-fi.",
-    "ogImage": "assets/images/covers/sensualite.png"
+    "ogImage": "assets/images/covers/sensualite.png",
+    "publicRelease": null
   },
   {
     "id": "la-mort",
@@ -884,7 +917,8 @@
     ],
     "seoTitle": "La mort — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'La mort' par CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/la-mort.png"
+    "ogImage": "assets/images/covers/la-mort.png",
+    "publicRelease": null
   },
   {
     "id": "le-cimetiere",
@@ -935,7 +969,8 @@
     ],
     "seoTitle": "Le cimetière — CJajlk Music",
     "seoDescription": "Découvrez l'extrait de 'Le cimetière' par CJajlk Music. Bientôt disponible.",
-    "ogImage": "assets/images/covers/le-cimetiere.png"
+    "ogImage": "assets/images/covers/le-cimetiere.png",
+    "publicRelease": null
   },
   {
     "id": "mon-esprit-ma-folie",
@@ -966,7 +1001,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_gf2Seg2zTgr",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -976,7 +1011,11 @@
     "similarTracks": [],
     "seoTitle": "Mon esprit, ma folie — CJajlk Music",
     "seoDescription": "Écoutez l'extrait de 'Mon esprit, ma folie' par CJajlk Music.",
-    "ogImage": null
+    "ogImage": null,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_gf2Seg2zTgr",
+      "order": 18
+    }
   },
   {
     "id": "juste-un-homme",
@@ -993,7 +1032,7 @@
     "descriptionLong": null,
     "releaseDate": null,
     "releaseYear": null,
-    "status": "coming-soon",
+    "status": "available",
     "featured": false,
     "purchasable": false,
     "price": null,
@@ -1007,7 +1046,7 @@
     "previewDuration": 45,
     "platforms": {
       "youtube": null,
-      "youtubeMusic": null,
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_9IBjKK15Jmg",
       "spotify": null,
       "deezer": null,
       "appleMusic": null,
@@ -1017,6 +1056,234 @@
     "similarTracks": [],
     "seoTitle": "Juste un homme — CJajlk Music",
     "seoDescription": "Bientôt disponible.",
-    "ogImage": "assets/images/covers/juste-un-homme.png"
+    "ogImage": "assets/images/covers/juste-un-homme.png",
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_9IBjKK15Jmg",
+      "order": 10
+    }
+  },
+  {
+    "id": "quand-la-pluie-tombe",
+    "slug": "quand-la-pluie-tombe",
+    "title": "Quand la pluie tombe",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_dlupRiQYZaa",
+      "order": 0
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_dlupRiQYZaa"
+    }
+  },
+  {
+    "id": "mon-cur-brise",
+    "slug": "mon-cur-brise",
+    "title": "Mon cœur brisé",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_BQDAcIiDpJE",
+      "order": 1
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_BQDAcIiDpJE"
+    }
+  },
+  {
+    "id": "mes-regrets",
+    "slug": "mes-regrets",
+    "title": "Mes regrets",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_jNUA7qGFlOM",
+      "order": 2
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_jNUA7qGFlOM"
+    }
+  },
+  {
+    "id": "coupable",
+    "slug": "coupable",
+    "title": "Coupable",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_X2NCY4JLZzl",
+      "order": 3
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_X2NCY4JLZzl"
+    }
+  },
+  {
+    "id": "la-cle",
+    "slug": "la-cle",
+    "title": "La cle",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_AT5o9uXm0Bg",
+      "order": 4
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_AT5o9uXm0Bg"
+    }
+  },
+  {
+    "id": "qui-je-suis",
+    "slug": "qui-je-suis",
+    "title": "Qui je suis",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_P96jmnwCpp6",
+      "order": 5
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_P96jmnwCpp6"
+    }
+  },
+  {
+    "id": "ma-femme",
+    "slug": "ma-femme",
+    "title": "Ma femme",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_z5dezjAY2NG",
+      "order": 7
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_z5dezjAY2NG"
+    }
+  },
+  {
+    "id": "baisse-les-yeux",
+    "slug": "baisse-les-yeux",
+    "title": "Baisse les yeux",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_QZX7Ne5xpQb",
+      "order": 8
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_QZX7Ne5xpQb"
+    }
+  },
+  {
+    "id": "a-ceux-qui-reste",
+    "slug": "a-ceux-qui-reste",
+    "title": "A ceux qui reste",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_8FRhRC6Slfy",
+      "order": 9
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_8FRhRC6Slfy"
+    }
+  },
+  {
+    "id": "si-tu-les-avais-ecoutes",
+    "slug": "si-tu-les-avais-ecoutes",
+    "title": "Si tu les avais écoutés",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_iJATFOHeImo",
+      "order": 12
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_iJATFOHeImo"
+    }
+  },
+  {
+    "id": "fiere-de-ce-que-je-suis",
+    "slug": "fiere-de-ce-que-je-suis",
+    "title": "Fière de ce que je suis",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_sPAgzq4jKpg",
+      "order": 13
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_sPAgzq4jKpg"
+    }
+  },
+  {
+    "id": "un-ange-dans-le-ciel",
+    "slug": "un-ange-dans-le-ciel",
+    "title": "Un ange dans le ciel",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_2nQuTlbCcQh",
+      "order": 14
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_2nQuTlbCcQh"
+    }
+  },
+  {
+    "id": "restons-caches",
+    "slug": "restons-caches",
+    "title": "Restons cachés",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_yYdJpev6tci",
+      "order": 15
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_yYdJpev6tci"
+    }
+  },
+  {
+    "id": "c-j-a-j-l-k",
+    "slug": "c-j-a-j-l-k",
+    "title": "C.J.A.J.L.K.",
+    "artist": "CJajlk Music",
+    "releaseYear": 2026,
+    "status": "available",
+    "purchasable": false,
+    "publicRelease": {
+      "url": "https://music.youtube.com/browse/MPREb_elJl9USpWo5",
+      "order": 20
+    },
+    "platforms": {
+      "youtubeMusic": "https://music.youtube.com/browse/MPREb_elJl9USpWo5"
+    }
   }
 ]

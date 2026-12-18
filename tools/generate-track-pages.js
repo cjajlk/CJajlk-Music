@@ -1,219 +1,36 @@
-const fs = require('fs');
-const path = require('path');
-
-const ENCODING = 'utf8';
-const SITE_BASE_URL = process.env.SITE_BASE_URL || 'https://example.com';
-// À remplacer par le domaine officiel avant tout déploiement public.
-
-const dataPath = path.join(__dirname, '..', 'data', 'songs.json');
-const outputDir = path.join(__dirname, '..', 'titres');
-const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-function normalizeUrl(url) {
-  return String(url).replace(/\/+$/g, '');
+'use strict';
+// Generate the public page or a neutral noindex placeholder; media and source metadata are never deleted.
+const fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..','docs');
+const data=JSON.parse(fs.readFileSync(path.join(root,'data','songs.json'),'utf8'));
+const policy=require('../docs/assets/js/releases.js');
+const base='https://cjajlk.github.io/CJajlk-Music';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nav=`<header class="site-header"><div class="container header-inner"><a class="brand" href="../../index.html"><span class="brand-white">CJAJLK</span> <span class="brand-red">MUSIC</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" class="site-nav"><a href="../../index.html">Accueil</a><a class="active" href="../../catalogue.html">Catalogue</a><a href="../../about.html">À propos</a><a href="../../contact.html">Contact</a></nav></div></header>`;
+const footer=`<footer class="site-footer"><div class="container footer-inner"><p>CJajlk Music © 2026</p><a href="../../contact.html">Contact</a></div></footer><script src="../../assets/js/main.js?v=refonte1"></script>`;
+const head=(title,extra)=>`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} — CJajlk Music</title>${extra}<link rel="stylesheet" href="../../assets/css/style.css?v=refonte1"></head><body>`;
+const hidden=()=>head('Catalogue','<meta name="robots" content="noindex,nofollow">')+nav+`<main class="container unavailable-page"><h1>Ce titre n’est pas actuellement présenté dans le catalogue.</h1><a href="../../catalogue.html" class="btn btn-primary">Retour au catalogue</a></main>`+footer+'</body></html>\n';
+function page(t){
+  if(!policy.validRelease(t))return hidden();
+  const link=esc(t.publicRelease.url);
+  const title=esc(t.title);
+  const description=esc(t.descriptionShort||'Single disponible sur YouTube Music.');
+  const url=base+'/titres/'+t.slug+'/';
+  const cover=t.cover?'<img src="../../'+esc(t.cover)+'" alt="Pochette de '+title+'" class="detail-cover">':'';
+  return head(t.title,`<meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="music.song"><meta property="og:title" content="${title} — CJajlk Music"><meta property="og:description" content="${description}">${t.cover?'<meta property="og:image" content="'+base+'/'+esc(t.cover)+'">':''}`)+nav+`
+   <main class="container detail-page">
+    <a class="back-link" href="../../catalogue.html">← Retour au catalogue</a>
+    <section class="detail-grid">${cover}<div class="detail-info"><p class="section-pretitle">Single · ${esc(t.releaseYear||2026)}</p><h1>${title}</h1><p class="track-subtitle">${esc(t.artist||'CJajlk Music')}</p><p>${esc(t.descriptionLong||t.descriptionShort||'')}</p>
+    ${t.audioPreview?'<p class="preview-label">Écouter l’extrait</p><audio controls preload="none" controlslist="nodownload" data-preview-duration="'+(Number(t.previewDuration)||45)+'" src="../../'+esc(t.audioPreview)+'"></audio>':''}
+    <div class="release-actions"><a class="btn btn-primary" href="${link}" target="_blank" rel="noopener noreferrer">Écouter sur YouTube Music ↗</a>${policy.canPurchase(t)?'<a class="btn btn-secondary" href="../../contact.html?titre='+esc(t.slug)+'#achat">Acheter · 4,99 €</a>':''}</div>
+    <a class="detail-review" href="../../contact.html?avis=${esc(t.slug)}#avis">Laisser un avis</a></div></section>
+   </main>`+footer+'<script src="../../assets/js/audio-player.js"></script></body></html>\n';
 }
-
-function isValidSlug(slug) {
-  return typeof slug === 'string' && SLUG_REGEX.test(slug);
+for(const t of data){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug))throw Error('Slug invalide');
+  // Releases with no local assets link directly to the streaming platform.
+  if(!t.cover&&!t.audioPreview)continue;
+  const dir=path.join(root,'titres',t.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),page(t));
 }
-
-function resolveOutputPath(slug) {
-  const trackDir = path.join(outputDir, slug);
-  const filePath = path.join(trackDir, 'index.html');
-  const resolvedOutput = path.resolve(outputDir) + path.sep;
-  const resolvedFile = path.resolve(filePath);
-
-  if (!resolvedFile.startsWith(resolvedOutput)) {
-    throw new Error(`Le chemin de sortie n'est pas contenu dans ${resolvedOutput} : ${resolvedFile}`);
-  }
-
-  return { trackDir, filePath };
-}
-
-function escapeHtml(value) {
-  return String(value || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function escapeJsonLdString(jsonString) {
-  return String(jsonString)
-    .replace(/</g, '\u003C')
-    .replace(/>/g, '\u003E')
-    .replace(/&/g, '\u0026')
-    .replace(/\u2028/g, '\u2028')
-    .replace(/\u2029/g, '\u2029');
-}
-
-function buildStructuredData(track) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'MusicRecording',
-    name: track.title || '',
-    byArtist: {
-      '@type': 'MusicGroup',
-      name: track.artist || ''
-    },
-    genre: Array.isArray(track.themes) ? track.themes : [],
-    datePublished: track.releaseDate || undefined,
-    description: track.descriptionShort || '',
-    image: track.ogImage || track.cover || '',
-    url: `${normalizeUrl(SITE_BASE_URL)}/titres/${track.slug}/`
-  };
-}
-
-function renderPage(track) {
-  const title = track.seoTitle || `${track.title} — CJajlk Music`;
-  const description = track.seoDescription || track.descriptionShort || '';
-  const ogImage = track.ogImage || track.cover || '';
-  const canonical = `${normalizeUrl(SITE_BASE_URL)}/titres/${track.slug}/`;
-  const jsonLd = escapeJsonLdString(JSON.stringify(buildStructuredData(track), null, 2));
-
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${canonical}">
-  <meta property="og:type" content="music.song">
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:image" content="${ogImage}">
-  <meta property="og:url" content="${canonical}">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">
-${jsonLd}
-  </script>
-  <link rel="stylesheet" href="../../assets/css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../../index.html"><span class="brand-white">CJAJLK</span> <span class="brand-red">MUSIC</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" class="site-nav">
-        <a href="../../index.html">Accueil</a>
-        <a href="../../catalogue.html">Catalogue</a>
-        <a href="../../about.html">À propos</a>
-        <a href="../../contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main class="track-page">
-    <section class="track-hero">
-      <div class="track-cover-wrapper">
-        <img src="../../${track.cover}" alt="${escapeHtml(track.title)}" class="track-cover">
-      </div>
-      <div class="track-details">
-        <span class="track-status">${escapeHtml(track.status === 'available' ? 'Disponible' : 'Bientôt disponible')}</span>
-        <h1>${escapeHtml(track.title)}</h1>
-        <p class="track-artist">${escapeHtml(track.artist)}</p>
-        <p class="track-meta">${escapeHtml(track.album || track.project || 'Titre musical')}</p>
-      </div>
-    </section>
-    <section class="track-description">
-      <p>${escapeHtml(track.descriptionLong)}</p>
-    </section>
-    <section class="track-audio">
-      <audio controls preload="none" data-preview-duration="${track.previewDuration || 0}">
-        <source src="../../${track.audioPreview}" type="audio/mp4">
-        Votre navigateur ne supporte pas la lecture audio.
-      </audio>
-    </section>
-  </main>
-  <script src="../../assets/js/audio-player.js"></script>
-</body>
-</html>`;
-}
-
-function validateTrack(track) {
-  const errors = [];
-
-  if (!track || typeof track !== 'object') {
-    errors.push('Track invalide ou absent.');
-    return errors;
-  }
-
-  if (!track.id) {
-    errors.push('Champ manquant : id');
-  }
-  if (!track.slug) {
-    errors.push('Champ manquant : slug');
-  } else if (!isValidSlug(track.slug)) {
-    errors.push(`Slug invalide : ${track.slug}`);
-  }
-  if (!track.title) {
-    errors.push('Champ manquant : title');
-  }
-  if (!track.artist) {
-    errors.push('Champ manquant : artist');
-  }
-
-  return errors;
-}
-
-function main() {
-  if (!fs.existsSync(dataPath)) {
-    console.error('Fichier songs.json introuvable :', dataPath);
-    process.exit(1);
-  }
-
-  const rawData = fs.readFileSync(dataPath, ENCODING);
-  let tracks;
-  const errors = [];
-  let generated = 0;
-  let ignored = 0;
-
-  try {
-    tracks = JSON.parse(rawData);
-  } catch (error) {
-    console.error('Erreur de parsing de songs.json :', error.message);
-    process.exit(1);
-  }
-
-  if (!Array.isArray(tracks)) {
-    console.error('songs.json doit contenir un tableau.');
-    process.exit(1);
-  }
-
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
-  }
-
-  tracks.forEach(track => {
-    const trackErrors = validateTrack(track);
-    if (trackErrors.length > 0) {
-      ignored += 1;
-      errors.push(`Titre ignoré (${track && track.id ? track.id : 'inconnu'}): ${trackErrors.join(', ')}`);
-      return;
-    }
-
-    const { trackDir, filePath } = resolveOutputPath(track.slug);
-    if (!fs.existsSync(trackDir)) {
-      fs.mkdirSync(trackDir, { recursive: true });
-    }
-
-    try {
-      fs.writeFileSync(filePath, renderPage(track), ENCODING);
-      generated += 1;
-    } catch (error) {
-      ignored += 1;
-      errors.push(`Impossible d'écrire ${filePath}: ${error.message}`);
-    }
-  });
-
-  console.log(`Pages générées : ${generated}`);
-  console.log(`Titres ignorés : ${ignored}`);
-
-  if (errors.length > 0) {
-    console.error('Erreurs rencontrées :');
-    errors.forEach(error => console.error(`- ${error}`));
-  }
-}
-
-main();
+const urls=['','catalogue.html','about.html','contact.html',...data.filter(t=>policy.validRelease(t)&&t.cover).map(t=>'titres/'+t.slug+'/')];
+fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'  <url><loc>'+base+'/'+p+'</loc></url>').join('\n')+'\n</urlset>\n');

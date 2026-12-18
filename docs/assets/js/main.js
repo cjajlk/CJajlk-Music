@@ -78,74 +78,32 @@ function initPurchaseToggle() {
 }
 
 function initIndex() {
-  const preview = document.getElementById('featuredPreview');
-  const previewError = document.getElementById('featuredPreviewError');
-  const resetPreview = () => {
-    preview.pause();
-    preview.currentTime = 0;
-  };
-  preview.addEventListener('timeupdate', () => {
-    if (preview.currentTime >= 45) resetPreview();
-  });
-  preview.addEventListener('ended', resetPreview);
-  preview.addEventListener('error', () => { previewError.hidden = false; });
-  preview.addEventListener('playing', () => { previewError.hidden = true; });
-
-  fetchJson(SONGS_DATA_URL)
-    .then(songs => {
-      const featured = songs.find(song => song.slug === FEATURED_SLUG) || songs.find(song => song.featured);
-      if (featured) {
-        const platformsContainer = document.getElementById('featuredPlatforms');
-        platformsContainer.innerHTML = buildPlatformBadges(featured.platforms);
-      }
-
-      const comingSoonList = document.getElementById('comingSoonList');
-      const soonTracks = songs.filter(song => song.status === 'coming-soon').slice(0, 3);
-
-      if (soonTracks.length === 0) {
-        comingSoonList.innerHTML = '<p>Aucun titre à venir pour le moment.</p>';
-      } else {
-        comingSoonList.innerHTML = soonTracks.map(track => {
-          const cover = track.cover && track.cover.trim();
-          const releaseDate = track.releaseDate ? `<span class="card-detail">${safeText(track.releaseDate)}</span>` : '';
-          const coverHtml = cover ? `
-            <div class="card-cover">
-              <img src="${safeText(cover)}" alt="Pochette de ${safeText(track.title)}" loading="lazy" decoding="async" onerror="this.closest('.card-cover').classList.add('cover-missing'); this.remove();">
-            </div>
-          ` : `
-            <div class="card-cover cover-missing">Pochette indisponible</div>
-          `;
-
-          return `
-            <article class="card coming-soon-card">
-              ${coverHtml}
-              <div class="card-content">
-                <div class="card-meta">
-                  <span class="badge coming-soon">Bientôt disponible</span>
-                  ${releaseDate}
-                </div>
-                <h3>${safeText(track.title)}</h3>
-                <p>${safeText(track.descriptionShort)}</p>
-                <a href="titres/${safeText(track.slug)}/" class="btn btn-tertiary">Voir la fiche</a>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-    })
-    .catch(() => {
-      const comingSoonList = document.getElementById('comingSoonList');
-      comingSoonList.innerHTML = '<p>Impossible de charger les titres pour le moment.</p>';
-    });
-
-  // Reviews are loaded separately by assets/js/reviews.js
+  fetchJson(SONGS_DATA_URL+'?v=refonte1').then(songs=>{
+    const released=songs.filter(ReleasePolicy.validRelease).sort(ReleasePolicy.byRelease);
+    const featured=released.find(t=>t.slug===FEATURED_SLUG && t.cover && t.audioPreview) || released.find(t=>t.cover && t.audioPreview);
+    if(featured){
+      const f=featured;
+      document.getElementById('featuredSpotlight').innerHTML=`<img src="${safeText(f.cover)}" alt="Pochette de ${safeText(f.title)}" loading="lazy" decoding="async">
+      <div class="spotlight-info"><p class="section-pretitle">Single · ${safeText(f.releaseYear)}</p><h2>${safeText(f.title)}</h2><p class="track-subtitle">${safeText(f.artist||'CJajlk Music')}</p>
+      <p>${safeText(f.descriptionShort||'')}</p><p id="featuredPreviewLabel">Écouter l’extrait</p><audio id="featuredPreview" aria-labelledby="featuredPreviewLabel" controls preload="none" controlslist="nodownload" src="${safeText(f.audioPreview)}"></audio>
+      <p id="featuredPreviewError" role="status" hidden>L’extrait ne se charge pas. Réessayez.</p><div class="hero-actions"><a class="btn btn-primary" href="titres/${safeText(f.slug)}/">Découvrir le titre</a><a href="${safeText(f.publicRelease.url)}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Écouter sur YouTube Music ↗</a></div></div>`;
+      const preview=document.getElementById('featuredPreview'),error=document.getElementById('featuredPreviewError');
+      preview.addEventListener('timeupdate',()=>{if(preview.currentTime>=(Number(f.previewDuration)||45)){preview.pause();preview.currentTime=0;}});
+      preview.addEventListener('ended',()=>{preview.currentTime=0;});
+      preview.addEventListener('error',()=>{error.hidden=false;});
+      preview.addEventListener('playing',()=>{error.hidden=true;});
+      document.getElementById('featuredSection').hidden=false;
+    }
+    document.getElementById('latestReleases').innerHTML=released.slice(0,6).map(t=>
+      `<li class="stream-row"><div><h3>${safeText(t.title)}</h3><p>Single · ${safeText(t.releaseYear)}</p></div><a href="${safeText(t.publicRelease.url)}" target="_blank" rel="noopener noreferrer">Écouter ↗</a></li>`).join('');
+  }).catch(()=>{document.getElementById('latestReleases').innerHTML='<li>Retrouvez les sorties dans le catalogue.</li>';});
 }
-
 function initContact() {
-  fetchJson(SONGS_DATA_URL)
-    .then(songs => {
+  fetchJson(SONGS_DATA_URL + "?v=refonte1")
+    .then(allSongs => {
+      const songs = allSongs.filter(ReleasePolicy.validRelease);
       const selectTrack = document.getElementById('selectTrack');
-      const purchasableTracks = songs.filter(song => song.status === 'available' && song.purchasable === true);
+      const purchasableTracks = songs.filter(ReleasePolicy.canPurchase);
       selectTrack.innerHTML += purchasableTracks
         .map(track => `<option value="${safeText(track.slug)}">${safeText(track.title)}</option>`)
         .join('');
@@ -163,6 +121,9 @@ function initContact() {
       reviewTrack.innerHTML += songs
         .map(track => `<option value="${safeText(track.slug)}">${safeText(track.title)}</option>`)
         .join('');
+
+      const requestedReview = new URLSearchParams(location.search).get('avis');
+      if (songs.some(track => track.slug === requestedReview)) reviewTrack.value = requestedReview;
 
       function updateEmailButton() {
         const currentTrack = purchasableTracks.find(song => song.slug === selectTrack.value);
@@ -227,7 +188,7 @@ function initNavigation() {
 function initPage() {
   initNavigation();
   initPurchaseToggle();
-  if (document.body.classList.contains('index-page') && document.getElementById('featuredPreview')) {
+  if (document.body.classList.contains('index-page') && document.getElementById('latestReleases')) {
     initIndex();
   }
   if (document.body.classList.contains('contact-page')) {
@@ -236,3 +197,4 @@ function initPage() {
 }
 
 document.addEventListener('DOMContentLoaded', initPage);
+

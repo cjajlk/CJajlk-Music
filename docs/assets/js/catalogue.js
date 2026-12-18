@@ -1,357 +1,68 @@
-const SONGS_DATA_URL = 'data/songs.json';
-const INITIAL_DISPLAY = 12;
-let allTracks = [];
-let displayedCount = 0;
-let currentFilteredTracks = [];
-let audioPreviewPlayer = null;
-
-function escapeHtml(value) {
-  return String(value || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function normalizeSearchText(text) {
-  return String(text || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .trim();
-}
-
-function trackMatches(track, query) {
-  const normalizedQuery = normalizeSearchText(query);
-  if (!normalizedQuery) {
-    return true;
-  }
-
-  const searchFields = [
-    track.title,
-    track.artist,
-    track.performer,
-    track.album,
-    track.project,
-    ...(track.themes || []),
-    ...(track.keywords || [])
-  ].filter(Boolean);
-
-  return searchFields.some(field => normalizeSearchText(field).includes(normalizedQuery));
-}
-
-function filterTracks() {
-  const searchValue = document.getElementById('searchInput').value;
-  const artistValue = document.getElementById('filterArtist').value;
-  const statusValue = document.getElementById('filterStatus').value;
-  const themeValue = document.getElementById('filterTheme').value;
-  const yearValue = document.getElementById('filterYear').value;
-  const purchasableValue = document.getElementById('filterPurchasable').value;
-
-  return allTracks.filter(track => {
-    if (!trackMatches(track, searchValue)) {
-      return false;
-    }
-
-    if (artistValue && artistValue !== 'all' && track.artist !== artistValue) {
-      return false;
-    }
-
-    if (statusValue && statusValue !== 'all' && track.status !== statusValue) {
-      return false;
-    }
-
-    if (themeValue && themeValue !== 'all' && !(track.themes || []).includes(themeValue)) {
-      return false;
-    }
-
-    if (yearValue && yearValue !== 'all' && String(track.releaseYear) !== yearValue) {
-      return false;
-    }
-
-    if (purchasableValue === 'yes' && !track.purchasable) {
-      return false;
-    }
-
-    if (purchasableValue === 'no' && track.purchasable) {
-      return false;
-    }
-
-    return true;
+'use strict';
+const {validRelease, canPurchase, byRelease} = ReleasePolicy;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize = v => String(v ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/\s+/g,' ').trim();
+let tracks = [], selected = 'all';
+let active = null;
+const audio = new Audio();
+audio.preload = 'none';
+function stop() { audio.pause(); audio.removeAttribute('src'); active = null; updatePlayback(); }
+function updatePlayback(){
+  document.querySelectorAll('[data-preview]').forEach(b=>{
+    const playing = active?.slug === b.dataset.preview && !audio.paused;
+    b.textContent = playing ? 'Ⅱ Pause' : '▶ Extrait';
+    b.setAttribute('aria-pressed', String(playing));
   });
-}
-
-function sortTracks(tracks) {
-  const sortValue = document.getElementById('sortOrder').value;
-
-  return tracks.slice().sort((a, b) => {
-    if (sortValue === 'date') {
-      const aDate = a.releaseYear || 0;
-      const bDate = b.releaseYear || 0;
-      return bDate - aDate;
-    }
-    return normalizeSearchText(a.title).localeCompare(normalizeSearchText(b.title));
-  });
-}
-
-function renderTrackCard(track) {
-  const statusLabel = track.status === 'available' ? 'Disponible' : 'À venir';
-  const statusClass = track.status === 'available' ? 'available' : 'coming-soon';
-  const purchasableLabel = track.purchasable ? 'Achetables' : 'Non achetables';
-
-  const previewButton = track.audioPreview
-    ? `<button type="button" class="btn btn-tertiary preview-button" data-preview="${escapeHtml(track.audioPreview)}" data-duration="${escapeHtml(String(track.previewDuration != null ? track.previewDuration : 45))}">Écouter l’extrait</button>`
-    : `<span class="preview-unavailable">Extrait momentanément indisponible</span>`;
-
-  const kofiButton = track.kofiUrl
-    ? `<a href="${escapeHtml(track.kofiUrl)}" class="btn btn-primary" target="_blank" rel="noreferrer">Ko-fi</a>`
-    : '';
-
-  const subtitleParts = [];
-  if (track.artist) {
-    subtitleParts.push(track.artist);
+  const player=$('miniPlayer');
+  player.hidden=!active;
+  if(active) {
+    $('playingTitle').textContent=active.title;
+    $('playerToggle').textContent=audio.paused?'Reprendre':'Pause';
+    $('playerTime').textContent=Math.floor(audio.currentTime||0)+' / '+(active.previewDuration||45)+' s';
   }
-  const projectOrAlbum = track.project || track.album;
-  if (projectOrAlbum) {
-    subtitleParts.push(projectOrAlbum);
-  }
-  const subtitleText = subtitleParts.length > 0 ? subtitleParts.join(' · ') : '';
-
-  const descriptionText = track.descriptionShort ? escapeHtml(track.descriptionShort) : '';
-  return `
-    <article class="card catalogue-card" id="${escapeHtml(track.slug)}">
-      <div class="card-cover">
-        <img src="${escapeHtml(track.cover || '')}" alt="Pochette de ${escapeHtml(track.title)}" onerror="this.closest('.card-cover').classList.add('cover-missing'); this.style.display='none';">
-      </div>
-      <div class="card-content">
-        <h3>${escapeHtml(track.title)}</h3>
-        ${subtitleText ? `<p class="track-subtitle">${escapeHtml(subtitleText)}</p>` : ''}
-        ${descriptionText ? `<p>${descriptionText}</p>` : ''}
-        <div class="card-meta">
-          <span class="badge ${statusClass}">${statusLabel}</span>
-          <span class="badge">${escapeHtml(track.releaseYear || '—')}</span>
-          <span class="badge">${escapeHtml(purchasableLabel)}</span>
-        </div>
-        <div class="card-actions">
-          <a href="titres/${escapeHtml(track.slug)}/" class="btn btn-secondary">Découvrir le titre</a>
-          ${previewButton}
-          ${kofiButton}
-        </div>
-      </div>
-    </article>
-  `;
 }
-
-function updateResultCount(filteredTracks) {
-  const countElement = document.getElementById('resultCount');
-  countElement.textContent = `${filteredTracks.length} titre${filteredTracks.length > 1 ? 's' : ''}`;
+audio.addEventListener('play',updatePlayback);
+audio.addEventListener('pause',updatePlayback);
+audio.addEventListener('timeupdate',()=>{if(active&&audio.currentTime >= (active.previewDuration||45)) { audio.pause(); audio.currentTime=0; } updatePlayback();});
+audio.addEventListener('ended',()=>{audio.currentTime=0;updatePlayback();});
+audio.addEventListener('error',()=>{if(active) $('playerTime').textContent='Extrait indisponible';});
+async function play(track) {
+  if(!track?.audioPreview) return;
+  if(active?.slug===track.slug && !audio.paused) {audio.pause();return;}
+  if(active?.slug!==track.slug){audio.pause();active=track;audio.src=track.audioPreview;audio.currentTime=0;}
+  updatePlayback(); try{await audio.play();}catch{$('playerTime').textContent='Extrait indisponible';}
 }
-
-function renderCatalogue(filteredTracks) {
-  const catalogueCards = document.getElementById('catalogueCards');
-  const noResults = document.getElementById('noResults');
-  const showMore = document.getElementById('showMore');
-
-  if (filteredTracks.length === 0) {
-    catalogueCards.innerHTML = '';
-    noResults.classList.remove('hidden');
-    showMore.classList.add('hidden');
-    return;
-  }
-
-  noResults.classList.add('hidden');
-  displayedCount = Math.min(filteredTracks.length, INITIAL_DISPLAY);
-  catalogueCards.innerHTML = filteredTracks.slice(0, displayedCount).map(renderTrackCard).join('');
-  showMore.classList.toggle('hidden', displayedCount >= filteredTracks.length);
+function listen(t){return '<a class="btn btn-secondary" href="'+esc(t.publicRelease.url)+'" target="_blank" rel="noopener noreferrer">Écouter sur YouTube Music ↗</a>';}
+function card(t){
+  return `<article class="release-card" id="${esc(t.slug)}">
+    <a class="art-link" href="titres/${esc(t.slug)}/"><img loading="lazy" decoding="async" src="${esc(t.cover)}" alt="Pochette de ${esc(t.title)}"></a>
+    <div class="release-info"><h3><a href="titres/${esc(t.slug)}/">${esc(t.title)}</a></h3>
+    <p class="track-subtitle">${esc(t.artist||'CJajlk Music')} <span>·</span> ${esc(t.releaseYear||2026)}</p>
+    <div class="release-actions">${t.audioPreview?'<button class="btn btn-primary" type="button" aria-pressed="false" data-preview="'+esc(t.slug)+'">▶ Extrait</button>':''}
+    ${listen(t)}
+    ${canPurchase(t)?'<a class="btn buy-link" href="contact.html?titre='+esc(t.slug)+'#achat">Acheter · 4,99 €</a>':''}</div></div></article>`;
 }
-
-function handleShowMore() {
-  const showMore = document.getElementById('showMore');
-  showMore.addEventListener('click', () => {
-    displayedCount = Math.min(currentFilteredTracks.length, displayedCount + INITIAL_DISPLAY);
-    const catalogueCards = document.getElementById('catalogueCards');
-    catalogueCards.innerHTML = currentFilteredTracks.slice(0, displayedCount).map(renderTrackCard).join('');
-    showMore.classList.toggle('hidden', displayedCount >= currentFilteredTracks.length);
-  });
+function row(t){return `<li class="stream-row"><div><h3>${esc(t.title)}</h3><p>Single · ${esc(t.releaseYear||2026)}</p></div><a href="${esc(t.publicRelease.url)}" target="_blank" rel="noopener noreferrer" aria-label="Écouter ${esc(t.title)} sur YouTube Music">Écouter ↗</a></li>`;}
+function render(){
+  const q=normalize($('searchInput').value);
+  let result=tracks.filter(t=>(selected==='all'||(selected==='buy'?canPurchase(t):!!t.audioPreview)) && (!q||normalize([t.title,t.artist,t.album,t.project,...(t.themes||[])].filter(Boolean).join(' ')).includes(q)));
+  if($('sortOrder').value==='title') result.sort((a,b)=>a.title.localeCompare(b.title,'fr')); else result.sort(byRelease);
+  const cards=result.filter(t=>t.cover), rows=result.filter(t=>!t.cover);
+  $('resultCount').textContent=result.length+' titre'+(result.length===1?'':'s');
+  $('catalogueCards').innerHTML=cards.map(card).join('');
+  $('streamList').innerHTML=rows.map(row).join('');
+  $('coverSection').hidden=cards.length===0; $('streamSection').hidden=rows.length===0;
+  $('noResults').hidden=result.length!==0;
+  updatePlayback();
 }
-
-function initPreviewButtons() {
-  const catalogueCards = document.getElementById('catalogueCards');
-  let previewDuration = 45;
-  let activeButton = null;
-
-  catalogueCards.addEventListener('click', event => {
-    const button = event.target.closest('.preview-button');
-    if (!button) {
-      return;
-    }
-
-    const previewSrc = button.dataset.preview;
-    const previewUrl = new URL(previewSrc, location.href).href;
-    const duration = Number(button.dataset.duration) || 45;
-    previewDuration = duration;
-
-    if (!previewSrc) {
-      return;
-    }
-
-    if (!audioPreviewPlayer) {
-      audioPreviewPlayer = document.createElement('audio');
-      audioPreviewPlayer.preload = 'none';
-      audioPreviewPlayer.controls = false;
-      audioPreviewPlayer.className = 'audio-preview-player';
-      document.body.appendChild(audioPreviewPlayer);
-
-      audioPreviewPlayer.addEventListener('playing', () => {
-        if (activeButton) {
-          activeButton.textContent = 'Pause';
-        }
-      });
-
-      audioPreviewPlayer.addEventListener('pause', () => {
-        if (activeButton) {
-          activeButton.textContent = 'Écouter l’extrait';
-        }
-      });
-
-      audioPreviewPlayer.addEventListener('timeupdate', () => {
-        if (audioPreviewPlayer.currentTime >= previewDuration) {
-          audioPreviewPlayer.pause();
-          audioPreviewPlayer.currentTime = 0;
-          if (activeButton) {
-            activeButton.textContent = 'Écouter l’extrait';
-          }
-        }
-      });
-
-      audioPreviewPlayer.addEventListener('ended', () => {
-        if (activeButton) {
-          activeButton.textContent = 'Écouter l’extrait';
-        }
-      });
-    }
-
-    const isSameTrack = audioPreviewPlayer.currentSrc === previewUrl;
-    const isPlaying = !audioPreviewPlayer.paused;
-
-    if (activeButton && activeButton !== button) {
-      if (!audioPreviewPlayer.paused) {
-        audioPreviewPlayer.pause();
-      }
-      audioPreviewPlayer.currentTime = 0;
-      activeButton.textContent = 'Écouter l’extrait';
-    }
-
-    activeButton = button;
-
-    if (!isSameTrack) {
-      audioPreviewPlayer.src = previewSrc;
-      audioPreviewPlayer.currentTime = 0;
-      audioPreviewPlayer.play().then(() => {
-        button.textContent = 'Pause';
-      }).catch(() => {
-        button.textContent = 'Erreur de lecture';
-      });
-      return;
-    }
-
-    if (isPlaying) {
-      audioPreviewPlayer.pause();
-      button.textContent = 'Écouter l’extrait';
-      return;
-    }
-
-    audioPreviewPlayer.play().then(() => {
-      button.textContent = 'Pause';
-    }).catch(() => {
-      button.textContent = 'Erreur de lecture';
-    });
-  });
-}
-
-function populateFilters(tracks) {
-  const artistSelect = document.getElementById('filterArtist');
-  const statusSelect = document.getElementById('filterStatus');
-  const themeSelect = document.getElementById('filterTheme');
-  const yearSelect = document.getElementById('filterYear');
-  const purchasableSelect = document.getElementById('filterPurchasable');
-  const sortSelect = document.getElementById('sortOrder');
-
-  const artists = [...new Set(tracks.map(track => track.artist).filter(artist => artist && artist !== 'CJajlk Music'))].sort();
-  const themes = [...new Set(tracks.flatMap(track => track.themes || []).filter(Boolean))].sort();
-  const years = [...new Set(tracks.map(track => track.releaseYear).filter(Boolean))].sort((a, b) => b - a);
-
-  artistSelect.innerHTML = `<option value="all">Tous les artistes</option>${artists.map(artist => `<option value="${artist}">${artist}</option>`).join('')}`;
-  statusSelect.innerHTML = `<option value="all">Tous les statuts</option><option value="available">Disponible</option><option value="coming-soon">Bientôt</option>`;
-  themeSelect.innerHTML = `<option value="all">Tous les thèmes</option>${themes.map(theme => `<option value="${theme}">${theme}</option>`).join('')}`;
-  yearSelect.innerHTML = `<option value="all">Toutes les années</option>${years.map(year => `<option value="${year}">${year}</option>`).join('')}`;
-  purchasableSelect.innerHTML = `<option value="all">Tous</option><option value="yes">Achetables</option><option value="no">Non achetables</option>`;
-  sortSelect.innerHTML = `<option value="title">Trier par titre</option><option value="date">Trier par date</option>`;
-}
-
-function applyFilters() {
-  currentFilteredTracks = sortTracks(filterTracks());
-  updateResultCount(currentFilteredTracks);
-  renderCatalogue(currentFilteredTracks);
-}
-
-function initCatalogue() {
-  fetch(SONGS_DATA_URL)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Impossible de charger songs.json');
-      }
-      return response.json();
-    })
-    .then(tracks => {
-      allTracks = tracks;
-      populateFilters(tracks);
-      applyFilters();
-
-      document.getElementById('searchInput').addEventListener('input', applyFilters);
-      document.getElementById('filterArtist').addEventListener('change', applyFilters);
-      document.getElementById('filterStatus').addEventListener('change', applyFilters);
-      document.getElementById('filterTheme').addEventListener('change', applyFilters);
-      document.getElementById('filterYear').addEventListener('change', applyFilters);
-      document.getElementById('filterPurchasable').addEventListener('change', applyFilters);
-      document.getElementById('sortOrder').addEventListener('change', applyFilters);
-      handleShowMore();
-      initPreviewButtons();
-      document.getElementById('resetFilters').addEventListener('click', () => {
-        document.getElementById('searchInput').value = '';
-        document.getElementById('filterArtist').value = 'all';
-        document.getElementById('filterStatus').value = 'all';
-        document.getElementById('filterTheme').value = 'all';
-        document.getElementById('filterYear').value = 'all';
-        document.getElementById('filterPurchasable').value = 'all';
-        document.getElementById('sortOrder').value = 'title';
-        applyFilters();
-      });
-    })
-    .catch(() => {
-      const catalogueCards = document.getElementById('catalogueCards');
-      catalogueCards.innerHTML = '<p>Impossible de charger les titres. Veuillez réessayer plus tard.</p>';
-    });
-}
-
-function initNavigation() {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.getElementById('main-nav');
-
-  if (!toggle || !nav) {
-    return;
-  }
-
-  toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-}
-
-function initPage() {
-  initNavigation();
-  initCatalogue();
-}
-
-document.addEventListener('DOMContentLoaded', initPage);
+document.addEventListener('DOMContentLoaded',async()=>{
+  document.querySelector('.menu-toggle')?.addEventListener('click',e=>{const open=document.getElementById('main-nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));});
+  try {const response=await fetch('data/songs.json?v=refonte1'); if(!response.ok)throw Error(); tracks=(await response.json()).filter(validRelease).sort(byRelease); render();}
+  catch{$('resultCount').textContent='Catalogue momentanément indisponible';return;}
+  $('searchInput').addEventListener('input',render);$('sortOrder').addEventListener('change',render);
+  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+  $('catalogueCards').addEventListener('click',e=>{const b=e.target.closest('[data-preview]');if(b)play(tracks.find(t=>t.slug===b.dataset.preview));});
+  $('playerToggle').addEventListener('click',()=>play(active));$('closePlayer').addEventListener('click',stop);
+  if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView();}
+});
